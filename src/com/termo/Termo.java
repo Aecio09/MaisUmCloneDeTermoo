@@ -13,12 +13,7 @@ public class Termo {
 	public void setSelectedWord(String selectedWord) {
 		this.selectedWord = selectedWord; 
 		}
-	public ArrayList<String> getWords() {
-		return words; 
-		}
-	public void setWords(ArrayList<String> words) {
-		this.words = words; 
-		}
+	
 	public enum status {
 		isCORRECT,
 		isPRESENT,

@@ -6,27 +6,10 @@ import com.termo.Termo.status;
 
 public class Playing {
 	private Scanner input;
+	@SuppressWarnings("unused")
 	private String playerInput;
 	private int triesToGuess;
 	
-	public Scanner getInput() {
-		return input;
-	}
-	public String getPlayerInput() {
-		return playerInput;
-	}
-	public int getTriesToGuess() {
-		return triesToGuess;
-	}
-	public void setInput(Scanner input) {
-		this.input = input;
-	}
-	public void setPlayerInput(String playerInput) {
-		this.playerInput = playerInput;
-	}
-	public void setTriesToGuess(int triesToGuess) {
-		this.triesToGuess = triesToGuess;
-	}
 	
 	Termo termo = new Termo();
 	
@@ -43,15 +26,15 @@ public class Playing {
 				
 				firstTry = false;
 			}
-			System.out.printf("\u001B[%d;90H", 10 + triesToGuess);
+			System.out.printf("\u001B[%d;90H", 10 + triesToGuess); //responsavel para fazer o input descer
 
 			String wordInput = input.nextLine();
 			
 			System.out.print("\u001B[1A");
-			System.out.print("\u001B[2K");
+			System.out.print("\u001B[2K"); //tabem responsavel pelo input
 			
 			if(wordInput.length() != 5) {
-				System.out.print("TEM QUE TER 5 LETRAS");
+				ConsoleUI.largeWord();
 				break;
 			}
 			
@@ -76,11 +59,7 @@ public class Playing {
 			System.out.println("                                                                                        " + line);
 			
 			if(termo.getSelectedWord().equalsIgnoreCase(wordInput)) {
-				System.out.println(Colors.ConsoleColors.GREEN +
-						"                                                                               ┌───────────────────────────────┐\n" +
-						"                                                                               │VOCE GANHOU A PALAVRA ERA " + Colors.ConsoleColors.CYAN + termo.getSelectedWord().toUpperCase() + Colors.ConsoleColors.GREEN + "│\n" +
-						"                                                                               └───────────────────────────────┘\n"
-						+ Colors.ConsoleColors.RESET);
+				ConsoleUI.printWin(termo.getSelectedWord());
 				return true;
 			}
 			
@@ -88,11 +67,7 @@ public class Playing {
 			this.triesToGuess++;
 		}
 		System.out.println();
-		System.out.println(Colors.ConsoleColors.GREEN +
-				"                                                                               ┌───────────────────────────────┐\n" +
-				"                                                                               │VOCE PERDEU A PALAVRA ERA " + Colors.ConsoleColors.CYAN + termo.getSelectedWord().toUpperCase() + Colors.ConsoleColors.GREEN + "│\n" +
-				"                                                                               └───────────────────────────────┘\n"
-				+ Colors.ConsoleColors.RESET);
+		ConsoleUI.printLoose(termo.getSelectedWord());
 		return false;
 	}
 }
