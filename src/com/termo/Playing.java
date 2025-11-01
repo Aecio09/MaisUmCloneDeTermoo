@@ -19,6 +19,10 @@ public class Playing {
 		ConsoleUI.printHeader();
 		termo.wordToGuess();
 		
+		String[] wrongLine1 = {"[Q]","[W]", "[E]", "[R]", "[T]", "[Y]", "[U]", "[I]", "[O]", "[P]"};
+		String[] wrongLine2 = {"[A]","[S]", "[D]", "[F]", "[G]", "[H]", "[J]", "[K]", "[L]"};
+		String[] wrongLine3 = {"[Z]","[X]", "[C]", "[V]", "[B]", "[N]", "[M]"};
+		
 		while(this.triesToGuess < 6) {
 			
 			if(firstTry) {
@@ -31,7 +35,7 @@ public class Playing {
 			String wordInput = input.nextLine();
 			
 			System.out.print("\u001B[1A");
-			System.out.print("\u001B[2K"); //tabem responsavel pelo input
+			System.out.print("\u001B[2K");
 			
 			if(wordInput.length() != 5) {
 				ConsoleUI.largeWord();
@@ -52,12 +56,28 @@ public class Playing {
 				}
 			 else if (a == Termo.status.isPRESENT) {
 				line.append(Colors.ConsoleColors.YELLOW + "[" + typedLetter + "]" + Colors.ConsoleColors.RESET);
-			} else {
+			} else if (a == Termo.status.isWRONG) {
 				line.append("[" + typedLetter + "]" + Colors.ConsoleColors.RESET);
+				for(int  j = 0; j < wrongLine1.length; j++) {
+					if(wrongLine1[j].equalsIgnoreCase("[" + typedLetter + "]")) {
+						wrongLine1[j] = Colors.ConsoleColors.RED + wrongLine1[j] + Colors.ConsoleColors.RESET;
+					}
+				}
+				for(int  j = 0; j < wrongLine2.length; j++) {
+					if(wrongLine2[j].equalsIgnoreCase("[" + typedLetter + "]")) {
+						wrongLine2[j] = Colors.ConsoleColors.RED + wrongLine2[j] + Colors.ConsoleColors.RESET;
+					}
+				}
+				for(int  j = 0; j < wrongLine3.length; j++) {
+					if(wrongLine3[j].equalsIgnoreCase("[" + typedLetter + "]")) {
+						wrongLine3[j] = Colors.ConsoleColors.RED + wrongLine3[j] + Colors.ConsoleColors.RESET;
+					}
+				}
 			}
 			}
-			System.out.println("                                                                                        " + line);
-			
+			ConsoleUI.printLine(line);
+			ConsoleUI.printKeys(wrongLine1, wrongLine2, wrongLine3);
+
 			if(termo.getSelectedWord().equalsIgnoreCase(wordInput)) {
 				ConsoleUI.printWin(termo.getSelectedWord());
 				return true;

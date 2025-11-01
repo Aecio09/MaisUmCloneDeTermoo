@@ -44,4 +44,26 @@ public class ConsoleUI {
 				"                                                                              └─────────────────────────────────┘\n"
 				+ Colors.ConsoleColors.RESET);
 	}
+	public static void printLine(StringBuilder word) {
+		System.out.println("                                                                                        " + word);
+	}
+	public static void printKeys(String[] line1, String[] line2, String[] line3) {
+		   int centerColumn = 78;
+
+		    System.out.printf("\u001B[%d;%dH", 18, centerColumn);
+		    for (String a : line1) System.out.print(a + " ");
+
+		    System.out.printf("\u001B[%d;%dH", 19, centerColumn + 2);
+		    for (String a : line2) System.out.print(a + " ");
+
+		    System.out.printf("\u001B[%d;%dH", 20, centerColumn + 4);
+		    for (String a : line3) System.out.print(a + " ");
+		    System.out.println(); 
+	}
 }
+	
+	
+	
+	
+	
+	
