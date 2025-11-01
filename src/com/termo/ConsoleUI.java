@@ -60,6 +60,27 @@ public class ConsoleUI {
 		    for (String a : line3) System.out.print(a + " ");
 		    System.out.println(); 
 	}
+	public static void printMenu() {
+		   int centerColumn = 88;
+		   
+		System.out.printf(Colors.ConsoleColors.GREEN + "\u001B[%d;%dH", 9, centerColumn);
+		System.out.println("┌────────────────┐");
+	    System.out.printf("\u001B[%d;%dH", 10, centerColumn);
+		System.out.println("| 1 - JOGAR      |");
+	    System.out.printf("\u001B[%d;%dH", 11, centerColumn);
+		System.out.println("| 2 - VER RANK   |");
+	    System.out.printf("\u001B[%d;%dH", 12, centerColumn);
+		System.out.println("| 3 - SAIR       |");
+	    System.out.printf("\u001B[%d;%dH", 13, centerColumn);
+		System.out.println("└────────────────┘");
+	}
+	public static void returnMenu() {
+		System.out.println(Colors.ConsoleColors.GREEN +
+				"                                                                               ┌───────────────────────────────┐\n" +
+				"                                                                               │ VOCE QUER VOLTAR PARA O MENU? " + "│\n" +
+				"                                                                               └───────────────────────────────┘\n"
+				+ Colors.ConsoleColors.RESET);
+	}
 }
 	
 	

@@ -37,9 +37,11 @@ public class Playing {
 			System.out.print("\u001B[1A");
 			System.out.print("\u001B[2K");
 			
-			if(wordInput.length() != 5) {
-				ConsoleUI.largeWord();
-				break;
+			while(wordInput.length() != 5) {
+				System.out.printf("\u001B[%d;90H", 10 + triesToGuess);
+				wordInput = input.nextLine();
+				System.out.print("\u001B[1A");
+				System.out.print("\u001B[2K");
 			}
 			
 			StringBuilder line = new StringBuilder();
@@ -80,7 +82,8 @@ public class Playing {
 
 			if(termo.getSelectedWord().equalsIgnoreCase(wordInput)) {
 				ConsoleUI.printWin(termo.getSelectedWord());
-				return true;
+				this.input.nextLine();
+					return true;
 			}
 			
 			firstTry = false;
@@ -88,20 +91,10 @@ public class Playing {
 		}
 		System.out.println();
 		ConsoleUI.printLoose(termo.getSelectedWord());
-		return false;
+		ConsoleUI.returnMenu();
+		this.input.nextLine();
+		
+
+		return firstTry;
 	}
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
