@@ -47,6 +47,9 @@ public class ConsoleUI {
 	public static void printLine(StringBuilder word) {
 		System.out.println("                                                                                        " + word);
 	}
+	public static void printLineDueto(StringBuilder word, StringBuilder word2) {
+		System.out.println("                                                                           " + word + "            " + word2 );
+	}
 	public static void printKeys(String[] line1, String[] line2, String[] line3) {
 		   int centerColumn = 78;
 

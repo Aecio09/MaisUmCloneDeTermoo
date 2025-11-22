@@ -5,10 +5,10 @@ import java.util.Scanner;
 import com.termo.Termo.status;
 
 public class Playing {
-	private Scanner input;
+	protected Scanner input;
 	@SuppressWarnings("unused")
-	private String playerInput;
-	private int triesToGuess;
+	protected String playerInput;
+	protected int triesToGuess;
 	
 	
 	Termo termo = new Termo();
@@ -55,9 +55,39 @@ public class Playing {
 				
 				if(a == Termo.status.isCORRECT) {
 					line.append(Colors.ConsoleColors.GREEN + "[" + typedLetter + "]" + Colors.ConsoleColors.RESET);
+					for(int  j = 0; j < wrongLine1.length; j++) {
+						if(wrongLine1[j].equalsIgnoreCase("[" + typedLetter + "]")) {
+							wrongLine1[j] = Colors.ConsoleColors.GREEN + wrongLine1[j] + Colors.ConsoleColors.RESET;
+						}
+					}
+					for(int  j = 0; j < wrongLine2.length; j++) {
+						if(wrongLine2[j].equalsIgnoreCase("[" + typedLetter + "]")) {
+							wrongLine2[j] = Colors.ConsoleColors.GREEN + wrongLine2[j] + Colors.ConsoleColors.RESET;
+						}
+					}
+					for(int  j = 0; j < wrongLine3.length; j++) {
+						if(wrongLine3[j].equalsIgnoreCase("[" + typedLetter + "]")) {
+							wrongLine3[j] = Colors.ConsoleColors.GREEN + wrongLine3[j] + Colors.ConsoleColors.RESET;
+						}
+					}
 				}
 			 else if (a == Termo.status.isPRESENT) {
 				line.append(Colors.ConsoleColors.YELLOW + "[" + typedLetter + "]" + Colors.ConsoleColors.RESET);
+				for(int  j = 0; j < wrongLine1.length; j++) {
+					if(wrongLine1[j].equalsIgnoreCase("[" + typedLetter + "]")) {
+						wrongLine1[j] = Colors.ConsoleColors.YELLOW + wrongLine1[j] + Colors.ConsoleColors.RESET;
+					}
+				}
+				for(int  j = 0; j < wrongLine2.length; j++) {
+					if(wrongLine2[j].equalsIgnoreCase("[" + typedLetter + "]")) {
+						wrongLine2[j] = Colors.ConsoleColors.YELLOW + wrongLine2[j] + Colors.ConsoleColors.RESET;
+					}
+				}
+				for(int  j = 0; j < wrongLine3.length; j++) {
+					if(wrongLine3[j].equalsIgnoreCase("[" + typedLetter + "]")) {
+						wrongLine3[j] = Colors.ConsoleColors.YELLOW + wrongLine3[j] + Colors.ConsoleColors.RESET;
+					}
+				}
 			} else if (a == Termo.status.isWRONG) {
 				line.append("[" + typedLetter + "]" + Colors.ConsoleColors.RESET);
 				for(int  j = 0; j < wrongLine1.length; j++) {

@@ -21,7 +21,8 @@ public class ConsoleMenu {
 						playing.playerIsPlaying();
 						break;
 					case 2:
-						// rank de plays preguica de adcionar
+						PlayingDueto playing2 = new PlayingDueto();
+						playing2.playerIsPlaying();
 						break;
 					case 3:
 						System.out.print("ADEUS");
